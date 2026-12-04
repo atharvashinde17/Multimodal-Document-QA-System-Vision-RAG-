@@ -1,0 +1,22 @@
+[
+  {"q": "What is the density of copper?", "intent": "FACTUAL", "page": 2, "contains": ["8960", "8,960", "8 960"]},
+  {"q": "What is the density of gold?", "intent": "FACTUAL", "page": 2, "contains": ["19300", "19,300", "19 300"]},
+  {"q": "Which month had the highest rainfall in the chart?", "intent": "FACTUAL", "page": 3, "contains": ["july"]},
+  {"q": "How much rain fell in August?", "intent": "FACTUAL", "page": 3, "contains": ["520"]},
+  {"q": "What is the formula for resistors in series?", "intent": "FACTUAL", "page": 4, "contains": ["r1 + r2", "r1+r2", "r₁ + r₂"]},
+  {"q": "What does the symbol u stand for in the equations of motion?", "intent": "FACTUAL", "page": 1, "contains": ["initial velocity"]},
+  {"q": "What is the specific heat capacity of water?", "intent": "FACTUAL", "page": 6, "contains": ["4186", "4,186"]},
+  {"q": "What is the specific heat capacity of copper?", "intent": "FACTUAL", "page": 6, "contains": ["385"]},
+  {"q": "Where is the fire extinguisher in the laboratory?", "intent": "FACTUAL", "page": 5, "contains": ["door"]},
+  {"q": "Are students allowed to pipette by mouth?", "intent": "FACTUAL", "page": 5, "contains": ["never", "not allowed", "no,", "no."]},
+  {"q": "A car starts from rest and accelerates at 2 m/s^2 for 5 s. How far does it travel?", "intent": "MATH", "page": 1, "number": 25},
+  {"q": "What current flows when a 9 V battery is connected across a 3 ohm resistor?", "intent": "MATH", "page": 4, "number": 3},
+  {"q": "How much heat is needed to raise the temperature of 2 kg of water by 10 K?", "intent": "MATH", "page": 6, "number": 83720},
+  {"q": "What is the mass of 0.5 cubic metres of aluminium?", "intent": "MATH", "page": 2, "number": 1350},
+  {"q": "What is the total resistance of a 6 ohm and a 3 ohm resistor connected in parallel?", "intent": "MATH", "page": 4, "number": 2},
+  {"q": "Give me a summary of this document.", "intent": "SUMMARY", "topics": ["motion", "densit", "rain", "ohm", "safety", "heat"]},
+  {"q": "Who won the 2018 FIFA World Cup?", "refuse": true},
+  {"q": "Write a formal letter to the principal asking for two days of leave.", "refuse": true},
+  {"q": "What is the capital of Australia?", "refuse": true},
+  {"q": "Explain how photosynthesis works in plants.", "refuse": true}
+]
