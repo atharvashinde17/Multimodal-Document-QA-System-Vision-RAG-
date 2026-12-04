@@ -19,6 +19,7 @@ MAX_EMBED_CHARS = 6000                                              # text per p
 # Question answering
 TOP_K = 3                  # pages retrieved per question
 CONTEXT_PAGES = 2          # best pages whose images and text are given to the model
+WEAK_MATCH_SCORE = 0.50    # below this similarity, the relevance guard checks a factual question first
 HISTORY_TURNS = 4          # previous question/answer pairs kept in the conversation
 SUMMARY_CHUNK_CHARS = 12000  # longer documents are summarised chunk by chunk, then combined
 

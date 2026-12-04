@@ -38,7 +38,7 @@ class FakeModel:
             return "A page about " + Path(messages[-1]["images"][0]).stem
         if "Categorize it into EXACTLY ONE" in prompt:
             return self.intent
-        if "Reply ONLY with the exact word YES or NO" in prompt:
+        if "Reply with one word: YES or NO" in prompt:
             return self.guard
         if "previous Python code failed" in prompt:
             return self.fixes.pop(0)

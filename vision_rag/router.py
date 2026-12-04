@@ -7,9 +7,10 @@ INTENTS = ("MATH", "SUMMARY", "FACTUAL")
 
 ROUTER_PROMPT = """Analyze this user question: "{question}"
 Categorize it into EXACTLY ONE of these three categories:
-1. MATH - if it requires solving an equation, a physics problem, or a numerical calculation.
+1. MATH - only if the user wants a number calculated: values must be plugged into a formula or an
+   equation solved. Asking what a formula or law IS does not count as MATH.
 2. SUMMARY - if it asks for an overview, summary, or the main ideas of the whole document.
-3. FACTUAL - if it asks for a specific fact, definition, value, or detail found on a specific page.
+3. FACTUAL - for everything else: a fact, definition, formula, value, or detail from the document.
 
 Reply ONLY with the category word."""
 

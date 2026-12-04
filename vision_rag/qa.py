@@ -104,7 +104,7 @@ def ask_stream(library: Library, document: str, question: str, history: list[dic
         return
     context_hits = sorted(hits[:config.CONTEXT_PAGES], key=lambda h: h.page)
 
-    if ans.intent == "FACTUAL":
+    if ans.intent == "FACTUAL" and hits[0].score < config.WEAK_MATCH_SCORE:
         ans.status = "Checking that the document covers this..."
         yield ans
         if not guard.is_relevant(question, _context(context_hits)):

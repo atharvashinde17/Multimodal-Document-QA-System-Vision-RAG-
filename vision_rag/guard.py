@@ -1,18 +1,20 @@
-"""Relevance guard ("bouncer"): refuses early when the retrieved pages are not about the question."""
+"""Relevance guard ("bouncer"): refuses early when even the best retrieved pages are not about the question.
+
+It only runs when retrieval is weak (see config.WEAK_MATCH_SCORE). In evaluation, a 3B model used as a YES/NO
+judge on every question also rejected some answerable ones, while the strict answering prompt refused all
+off-topic questions by itself."""
 from . import llm
 
-GUARD_PROMPT = """Analyze the following document text and the user's request.
+GUARD_PROMPT = """Below are pages from a document and a question.
 
-Document text:
+Pages:
 {text}
 
-User request: {question}
+Question: {question}
 
-Task: Does the document text contain the specific topic, concept, or information requested by the user?
-If the user asks about a topic like "letter writing" and the text is about something completely different
-like "frogs", the answer is NO.
-
-Reply ONLY with the exact word YES or NO."""
+Do these pages contain information that answers the question, even partly or in different words?
+Answer YES if they do. Answer NO only if the pages are about unrelated topics and cannot answer it.
+Reply with one word: YES or NO."""
 
 
 def parse_decision(reply: str) -> bool:

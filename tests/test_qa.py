@@ -25,11 +25,29 @@ def test_factual_answer_uses_the_right_page(library, model, sample_pdf):
     assert "8960" in ans.text and len(ans.images) == len(ans.pages)
 
 
-def test_guard_refuses_off_topic_questions(library, model, sample_pdf):
+def test_guard_refuses_off_topic_questions_when_retrieval_is_weak(library, model, sample_pdf, monkeypatch):
     ingest(library, "Notes", sample_pdf)
+    monkeypatch.setattr(config, "WEAK_MATCH_SCORE", 1.01)      # every match counts as weak
     model.guard = "NO"
     ans = qa.ask(library, "Notes", "Who won the 2018 World Cup?", [])
     assert ans.refused and ans.text == config.NOT_FOUND and ans.pages == []
+
+
+def test_guard_is_skipped_for_strong_matches(library, model, sample_pdf, monkeypatch):
+    ingest(library, "Notes", sample_pdf)
+    monkeypatch.setattr(config, "WEAK_MATCH_SCORE", -1.0)      # every match counts as strong
+    model.guard = "NO"                                         # would refuse if it were asked
+    model.answer = "Gold: 19300 kg/m³ (page 2)."
+    ans = qa.ask(library, "Notes", "What is the density of gold?", [])
+    assert not ans.refused and "19300" in ans.text
+
+
+def test_answering_step_can_still_refuse(library, model, sample_pdf, monkeypatch):
+    ingest(library, "Notes", sample_pdf)
+    monkeypatch.setattr(config, "WEAK_MATCH_SCORE", -1.0)
+    model.answer = config.NOT_FOUND
+    ans = qa.ask(library, "Notes", "What is the capital of Australia?", [])
+    assert ans.refused
 
 
 def test_math_runs_code_and_heals_errors(library, model, sample_pdf):
