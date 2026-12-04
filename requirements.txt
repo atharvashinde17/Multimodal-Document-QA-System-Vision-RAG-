@@ -1,0 +1,10 @@
+# Python 3.10-3.12. The models run in Ollama (https://ollama.com):
+#   ollama pull qwen2.5vl:3b
+#   ollama pull nomic-embed-text
+ollama==0.6.5
+chromadb==1.5.9
+pymupdf==2.2
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pillow==11.3.0
+gradio==5.50.0

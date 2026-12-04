@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Library data (documents, vectors, page images) and the old script's files
+data/
+eval/.data/
+master_library.db
+master_vector_db/
+temp_page_*.jpg
+.gradio/
