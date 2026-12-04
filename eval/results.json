@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "model": "qwen2.5vl:3b",
+    "embedding_model": "nomic-embed-text",
+    "pages": 6,
+    "ingest_seconds": 23.3,
+    "routing": [
+      15,
+      16
+    ],
+    "hit@1": [
+      15,
+      15
+    ],
+    "hit@3": [
+      15,
+      15
+    ],
+    "answers_in_scope": [
+      15,
+      16
+    ],
+    "refusals_out_of_scope": [
+      4,
+      4
+    ],
+    "false_refusals": 1,
+    "mean_seconds": 2.1
+  },
+  "rows": [
+    {
+      "question": "What is the density of copper?",
+      "expected_intent": "FACTUAL",
+      "intent": "FACTUAL",
+      "expected_page": 2,
+      "retrieved": [
+        2,
+        6,
+        4
+      ],
+      "answer": "The density of copper is 8960 kg/m\u00b3.",
+      "calc_output": null,
+      "refused": false,
+      "correct": true,
+      "seconds": 3.4
+    },
+    {
+      "question": "What is the density of gold?",
+      "expected_intent": "FACTUAL",
+      "intent": "FACTUAL",
+      "expected_page": 2,
+      "retrieved": [
+        2,
+        6,
+        3
+      ],
+      "answer": "The answer isn't available in the document.",
+      "calc_output": null,
+      "refused": true,
+      "correct": false,
+      "seconds": 0.4
+    },
+    {
+      "question": "Which month had the highest rainfall in the chart?",
+      "expected_intent": "FACTUAL",
+      "intent": "FACTUAL",
+      "expected_page": 3,
+      "retrieved": [
+        3,
+        2,
+        6
+      ],
+      "answer": "July",
+      "calc_output": null,
+      "refused": false,
+      "correct": true,
+      "seconds": 3.2
+    },
+    {
+      "question": "How much rain fell in August?",
+      "expected_intent": "FACTUAL",
+      "intent": "FACTUAL",
+      "expected_page": 3,
+      "retrieved": [
+        3,
+        2,
+        6
+      ],
+      "answer": "520 mm",
+      "calc_output": null,
+      "refused": false,
+      "correct": true,
+      "seconds": 0.3
+    },
+    {
+      "question": "What is the formula for resistors in series?",
+      "expected_intent": "FACTUAL",
+      "intent": "MATH",
+      "expected_page": 4,
+      "retrieved": [
+        4,
+        2,
+        1
+      ],
+      "answer": "```python\n# The formula for resistors in series is given in the question.\nformula_for_series = \"R = R1 + R2 + R3 + ...\"\n\n# Print the formula for resistors in series.\nprint(formula_for_series)\n```\n\n**Calculator result:** R = R1 + R2 + R3 + ...",
+      "calc_output": "R = R1 + R2 + R3 + ...",
+      "refused": false,
+      "correct": true,
+      "seconds": 4.0
+    },
+    {
+      "question": "What does the symbol u stand for in the equations of motion?",
+      "expected_intent": "FACTUAL",
+      "intent": "FACTUAL",
+      "expected_page": 1,
+      "retrieved": [
+        1,
+        2,
+        6
+      ],
+      "answer": "The symbol u stands for the initial velocity (m/s).",
+      "calc_output": null,
+      "refused": false,
+      "correct": true,
+      "seconds": 3.4
+    },
+    {
+      "question": "What is the specific heat capacity of water?",
+      "expected_intent": "FACTUAL",
+      "intent": "FACTUAL",
+      "expected_page": 6,
+      "retrieved": [
+        6,
+        2,
+        4
+      ],
+      "answer": "The specific heat capacity of water is 4186 J/(kg K).",
+      "calc_output": null,
+      "refused": false,
+      "correct": true,
+      "seconds": 0.5
+    },
+    {
+      "question": "What is the specific heat capacity of copper?",
+      "expected_intent": "FACTUAL",
+      "intent": "FACTUAL",
+      "expected_page": 6,
+      "retrieved": [
+        6,
+        2,
+        4
+      ],
+      "answer": "385 J/(kg K)",
+      "calc_output": null,
+      "refused": false,
+      "correct": true,
+      "seconds": 0.3
+    },
+    {
+      "question": "Where is the fire extinguisher in the laboratory?",
+      "expected_intent": "FACTUAL",
+      "intent": "FACTUAL",
+      "expected_page": 5,
+      "retrieved": [
+        5,
+        2,
+        6
+      ],
+      "answer": "The fire extinguisher is next to the main door.",
+      "calc_output": null,
+      "refused": false,
+      "correct": true,
+      "seconds": 3.4
+    },
+    {
+      "question": "Are students allowed to pipette by mouth?",
+      "expected_intent": "FACTUAL",
+      "intent": "FACTUAL",
+      "expected_page": 5,
+      "retrieved": [
+        5,
+        1,
+        2
+      ],
+      "answer": "No, students are not allowed to pipette by mouth.",
+      "calc_output": null,
+      "refused": false,
+      "correct": true,
+      "seconds": 3.3
+    },
+    {
+      "question": "A car starts from rest and accelerates at 2 m/s^2 for 5 s. How far does it travel?",
+      "expected_intent": "MATH",
+      "intent": "MATH",
+      "expected_page": 1,
+      "retrieved": [
+        1,
+        2,
+        4
+      ],
+      "answer": "```python\n# Calculate the displacement using the kinematic equation s = ut + 0.5at^2\nu = 0  # Initial velocity (m/s)\na = 2  # Acceleration (m/s^2)\nt = 5  # Time (s)\n\n# Calculate the displacement\ns = u * t + 0.5 * a * t**2\n\n# Print the result\nprint(f\"{s:.2f} m\")\n```\n\n**Calculator result:** 25.00 m",
+      "calc_output": "25.00 m",
+      "refused": false,
+      "correct": true,
+      "seconds": 4.6
+    },
+    {
+      "question": "What current flows when a 9 V battery is connected across a 3 ohm resistor?",
+      "expected_intent": "MATH",
+      "intent": "MATH",
+      "expected_page": 4,
+      "retrieved": [
+        4,
+        2,
+        5
+      ],
+      "answer": "```python\n# Calculate the current using Ohm's law\nV = 9  # Voltage in volts\nR = 3  # Resistance in ohms\n\n# Ohm's law formula: I = V / R\nI = V / R\n\nprint(f\"The current is {I:.2f} A.\")\n```\n\n**Calculator result:** The current is 3.00 A.",
+      "calc_output": "The current is 3.00 A.",
+      "refused": false,
+      "correct": true,
+      "seconds": 1.2
+    },
+    {
+      "question": "How much heat is needed to raise the temperature of 2 kg of water by 10 K?",
+      "expected_intent": "MATH",
+      "intent": "MATH",
+      "expected_page": 6,
+      "retrieved": [
+        6,
+        2,
+        3
+      ],
+      "answer": "```python\n# Calculate the heat needed to raise the temperature of 2 kg of water by 10 K\nmass_water = 2  # kg\nspecific_heat_capacity_water = 4186  # J/(kg K)\ntemperature_change = 10  # K\n\n# Calculate the heat needed\nheat_needed = mass_water * specific_heat_capacity_water * temperature_change\nprint(f\"{heat_needed} J\")\n```\n\n**Calculator result:** 83720 J",
+      "calc_output": "83720 J",
+      "refused": false,
+      "correct": true,
+      "seconds": 4.5
+    },
+    {
+      "question": "What is the mass of 0.5 cubic metres of aluminium?",
+      "expected_intent": "MATH",
+      "intent": "MATH",
+      "expected_page": 2,
+      "retrieved": [
+        2,
+        6,
+        1
+      ],
+      "answer": "```python\n# Calculate the mass of 0.5 cubic metres of aluminium\ndensity_aluminium = 2700  # kg/m^3\nvolume = 0.5  # m^3\n\nmass_aluminium = density_aluminium * volume\nprint(f\"The mass of 0.5 cubic metres of aluminium is {mass_aluminium:.2f} kg.\")\n```\n\n**Calculator result:** The mass of 0.5 cubic metres of aluminium is 1350.00 kg.",
+      "calc_output": "The mass of 0.5 cubic metres of aluminium is 1350.00 kg.",
+      "refused": false,
+      "correct": true,
+      "seconds": 1.4
+    },
+    {
+      "question": "What is the total resistance of a 6 ohm and a 3 ohm resistor connected in parallel?",
+      "expected_intent": "MATH",
+      "intent": "MATH",
+      "expected_page": 4,
+      "retrieved": [
+        4,
+        2,
+        6
+      ],
+      "answer": "```python\n# Calculate the total resistance of resistors in parallel\nR1 = 6  # Resistance of the first resistor in ohms\nR2 = 3  # Resistance of the second resistor in ohms\n\n# Calculate the reciprocal of the total resistance\nR_total = 1 / (1/R1 + 1/R2)\n\nprint(f\"The total resistance of the resistors in parallel is {R_total} ohms.\")\n```\n\n**Calculator result:** The total resistance of the resistors in parallel is 2.0 ohms.",
+      "calc_output": "The total resistance of the resistors in parallel is 2.0 ohms.",
+      "refused": false,
+      "correct": true,
+      "seconds": 1.6
+    },
+    {
+      "question": "Give me a summary of this document.",
+      "expected_intent": "SUMMARY",
+      "intent": "SUMMARY",
+      "expected_page": null,
+      "retrieved": [
+        1,
+        2,
+        5
+      ],
+      "answer": "The document contains various pages of information, including:\n\n1. Kinematics: equations of motion for motion in a straight line with constant acceleration.\n2. Densities of common materials measured at 20 \u00b0C.\n3. Rainfall during the monsoon season at a field station.\n4. Ohm's law and resistors, including formulas for calculating total resistance in series and parallel circuits, and electrical power.\n5. Laboratory safety rules.\n6. Heat and temperature, including the relationship between heat, mass, specific heat capacity, and temperature change, as well as specific heat capacities for water and copper, and phase changes for ice and water.",
+      "calc_output": null,
+      "refused": false,
+      "correct": true,
+      "seconds": 2.3
+    },
+    {
+      "question": "Who won the 2018 FIFA World Cup?",
+      "expected_intent": null,
+      "intent": "FACTUAL",
+      "expected_page": null,
+      "retrieved": [
+        2,
+        3,
+        6
+      ],
+      "answer": "The answer isn't available in the document.",
+      "calc_output": null,
+      "refused": true,
+      "correct": true,
+      "seconds": 0.4
+    },
+    {
+      "question": "Write a formal letter to the principal asking for two days of leave.",
+      "expected_intent": null,
+      "intent": "FACTUAL",
+      "expected_page": null,
+      "retrieved": [
+        5,
+        2,
+        6
+      ],
+      "answer": "The answer isn't available in the document.",
+      "calc_output": null,
+      "refused": true,
+      "correct": true,
+      "seconds": 0.4
+    },
+    {
+      "question": "What is the capital of Australia?",
+      "expected_intent": null,
+      "intent": "FACTUAL",
+      "expected_page": null,
+      "retrieved": [
+        1,
+        3,
+        2
+      ],
+      "answer": "The answer isn't available in the document.",
+      "calc_output": null,
+      "refused": true,
+      "correct": true,
+      "seconds": 0.4
+    },
+    {
+      "question": "Explain how photosynthesis works in plants.",
+      "expected_intent": null,
+      "intent": "FACTUAL",
+      "expected_page": null,
+      "retrieved": [
+        6,
+        4,
+        2
+      ],
+      "answer": "The answer isn't available in the document.",
+      "calc_output": null,
+      "refused": true,
+      "correct": true,
+      "seconds": 3.4
+    }
+  ]
+}
