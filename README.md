@@ -11,7 +11,37 @@ tables, charts. Every page is read by a **vision-language model** running locall
 **ChromaDB**, and answered by a **retrieval-augmented generation (RAG)** pipeline. Each answer shows the
 pages it came from. Nothing leaves your computer.
 
-> **Demo GIF and evaluation results:** _being recorded, coming soon._
+![Demo: a fact read from a table image, a calculation done by sandboxed Python, and an off-topic question refused](docs/demo.gif)
+
+*Demo (real time, RTX 4050 laptop GPU): the copper density is read from a table that exists only as an image;
+the heat calculation is done by model-written Python in the sandbox; an off-topic question is refused.*
+
+## Evaluation
+
+[`eval/`](eval/) contains a 6-page test document ([`samples/physics_notes.pdf`](samples/physics_notes.pdf)) built to
+exercise every path: normal text pages, a table and a bar chart that exist **only as images**, and a
+**shadowed "scanned" page with no text layer**. Against it are 20 questions: 10 fact lookups, 5 calculations,
+1 summary and 4 off-topic questions that must be refused. `python eval/run_eval.py` reproduces the numbers
+below (Qwen2.5-VL 3B + nomic-embed-text on an RTX 4050 laptop GPU):
+
+| Metric | Result |
+|---|---|
+| Retrieval: correct page ranked 1st | **15/15 (100%)** |
+| Correct answers (in-scope questions) | **15/16 (94%)** |
+| Off-topic questions correctly refused | **4/4 (100%)** |
+| Questions routed to the intended pipeline | 15/16 (94%) |
+| Mean time per question | 2.1 s |
+| Indexing time for the 6 pages | 23 s |
+
+All 5 calculations were correct, including one that needs a value read from the table image (mass of
+0.5 m³ of aluminium). The one wrong answer is a refusal ("density of gold") even though the right page was
+retrieved. Full per-question results: [`eval/results.md`](eval/results.md).
+
+The evaluation also shaped the design. In the first run the relevance guard asked the 3B model "does this
+page answer the question?" for every question, and it wrongly said NO for 4 answerable ones. The strict
+answering prompt alone refused all off-topic questions, so the guard now only runs when retrieval is weak
+(similarity < 0.50). *Caveat:* this threshold and the prompts were tuned on this same small set, so the
+numbers are optimistic. A larger held-out question set would be the next step.
 
 ## Features
 
@@ -24,8 +54,9 @@ pages it came from. Nothing leaves your computer.
   one collection per document.
 - **Query routing.** The model classifies each question as a fact lookup, a calculation or a summary, and
   each type has its own pipeline.
-- **Hallucination guard.** Before answering a factual question, a relevance check confirms that the
-  retrieved pages actually cover it. Otherwise the answer is *"The answer isn't available in the document."*
+- **Hallucination control.** The answer prompt only allows facts from the retrieved pages and otherwise
+  replies *"The answer isn't available in the document."* When even the best page is a weak match, a quick
+  relevance check refuses before any answer is generated.
 - **Exact maths through code.** For calculations, the model writes Python using the numbers on the page.
   The code runs in a **restricted sandbox**, and if it fails, the error is shown to the model, which fixes
   its code (up to 3 attempts).
@@ -33,7 +64,7 @@ pages it came from. Nothing leaves your computer.
   then combined.
 - **Two interfaces.** A web app (Gradio) with streaming answers, a library manager and thumbnails of the
   source pages, plus the original command-line menu.
-- **Tested.** 26 unit tests run with a fake model, so they need no GPU. GitHub Actions runs them on Linux
+- **Tested.** 28 unit tests run with a fake model, so they need no GPU. GitHub Actions runs them on Linux
   and Windows for every push.
 
 ## How it works
@@ -51,10 +82,10 @@ flowchart TB
     subgraph Answering
         Q["Question"] --> R{"Router"}
         R -->|SUMMARY| S["All pages, map-reduce"] --> V
-        R -->|FACTUAL / MATH| T["Top-k page search"] --> U{"Relevance guard<br/>(factual)"}
+        R -->|FACTUAL / MATH| T["Top-k page search"] --> U{"Weak match?<br/>relevance guard"}
         G -.-> T
         U -->|off-topic| N["'The answer isn't available<br/>in the document.'"]
-        U -->|on-topic| V["Vision model answers from<br/>page images + text"]
+        U -->|on-topic| V["Vision model answers from<br/>page images + text<br/>(strict: refuses if absent)"]
         V -->|MATH| W["Python in sandbox,<br/>self-healing retries"]
         V --> X["Answer + source pages"]
         W --> X
@@ -94,7 +125,7 @@ vision_rag/
 ├── ingest.py       # vision-first ingestion of PDFs and photos
 ├── retrieval.py    # semantic page search
 ├── router.py       # question routing: FACTUAL / MATH / SUMMARY
-├── guard.py        # relevance check against hallucinated answers
+├── guard.py        # relevance check for weak matches
 ├── sandbox.py      # restricted subprocess for model-written calculator code
 └── qa.py           # the answering pipeline (streams partial answers)
 app.py              # web interface (Gradio)
